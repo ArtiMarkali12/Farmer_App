@@ -85,3 +85,20 @@ exports.getPendingPhysicalById = async (id) => {
 exports.getProfile = async (id) => {
   return await User.findById(id).select("-password");
 };
+
+// Mark User Verified (after OTP)
+exports.markUserVerified = async (mobile) => {
+  const user = await User.findOne({ mobile });
+  if (!user) throw new Error("User not found");
+
+  user.otp_verified = true;
+
+  if (user.role === "buyer" || user.role === "admin") {
+    user.status = "active";
+  } else {
+    user.status = "pending_physical";
+  }
+
+  await user.save();
+  return user;
+};

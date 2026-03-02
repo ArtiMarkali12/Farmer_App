@@ -1,79 +1,46 @@
-// Get all categories
-exports.getCategories = async (req, res) => {
+const categoryService = require("../services/category.service");
+
+exports.create = async (req, res) => {
   try {
-    res.status(200).json({
-      success: true,
-      message: "Get categories - TODO: Implement",
-      data: [],
-    });
+    const category = await categoryService.createCategory(req.body);
+    res.status(201).json({ success: true, data: category });
   } catch (error) {
-    res.status(500).json({
-      success: false,
-      message: error.message,
-    });
+    res.status(400).json({ success: false, message: error.message });
   }
 };
 
-// Get category by ID
-exports.getCategoryById = async (req, res) => {
+exports.getAll = async (req, res) => {
   try {
-    res.status(200).json({
-      success: true,
-      message: "Get category by ID - TODO: Implement",
-      data: null,
-    });
+    const categories = await categoryService.getAllCategories();
+    res.status(200).json({ success: true, data: categories });
   } catch (error) {
-    res.status(500).json({
-      success: false,
-      message: error.message,
-    });
+    res.status(400).json({ success: false, message: error.message });
   }
 };
 
-// Create category
-exports.createCategory = async (req, res) => {
+exports.getById = async (req, res) => {
   try {
-    res.status(201).json({
-      success: true,
-      message: "Create category - TODO: Implement",
-      data: null,
-    });
+    const category = await categoryService.getCategoryById(req.params.id);
+    res.status(200).json({ success: true, data: category });
   } catch (error) {
-    res.status(500).json({
-      success: false,
-      message: error.message,
-    });
+    res.status(400).json({ success: false, message: error.message });
   }
 };
 
-// Update category
-exports.updateCategory = async (req, res) => {
+exports.update = async (req, res) => {
   try {
-    res.status(200).json({
-      success: true,
-      message: "Update category - TODO: Implement",
-      data: null,
-    });
+    const category = await categoryService.updateCategory(req.params.id, req.body);
+    res.status(200).json({ success: true, data: category });
   } catch (error) {
-    res.status(500).json({
-      success: false,
-      message: error.message,
-    });
+    res.status(400).json({ success: false, message: error.message });
   }
 };
 
-// Delete category
-exports.deleteCategory = async (req, res) => {
+exports.delete = async (req, res) => {
   try {
-    res.status(200).json({
-      success: true,
-      message: "Delete category - TODO: Implement",
-      data: null,
-    });
+    await categoryService.deleteCategory(req.params.id);
+    res.status(200).json({ success: true, message: "Category deleted" });
   } catch (error) {
-    res.status(500).json({
-      success: false,
-      message: error.message,
-    });
+    res.status(400).json({ success: false, message: error.message });
   }
 };

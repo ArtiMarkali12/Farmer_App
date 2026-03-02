@@ -79,6 +79,12 @@ app.use("/api/users", require("./src/routes/user.routes"));
 app.use("/api/products", require("./src/routes/product.routes"));
 app.use("/api/admin", require("./src/routes/admin.routes"));
 app.use("/api/categories", require("./src/routes/category.routes"));
+app.use("/api/subcategories", require("./src/routes/subcategory.routes"));
+app.use("/api/user-products", require("./src/routes/userProduct.routes"));
+
+app.use("/api/notifications", require("./src/routes/notification.routes"));
+
+
 
 // 404 Handler (ALWAYS last)
 app.use((req, res) => {
